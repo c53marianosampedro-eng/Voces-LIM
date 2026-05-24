@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equipo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">Voces <span>Del </span> <span> Pasado</span></div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="about.html">Obra literaria</a></li>
+                    <li><a href="vision.html">Contexto Revolución</a></li>
+                    <li><a href="mission.html">Podcast</a></li>
+                    <li><a href="contact.html">Contexto 2000</a></li>
+                    <li><a href="products.html">Equipo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section class="section products" style="padding-top: 150px;">
+        <div class="container">
+            <h2 class="section-title">Nuestro Equipo</h2>
+          
+            <div class="product-grid">
+                <!-- Eyeshadows -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imagenes proyecto/Mariano.jpeg" height="300" width="300" alt="Natural Glow Eyeshadow Palette">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Mariano Sampedro</h3>
+                        <p class="product-description">Desarrollador Web </p>
+                        <div class="product-price">Creación de la página web</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imagenes proyecto/Samael.jpeg" height="300" width="300" alt="Sunset Dreams Eyeshadow Quad">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Samael Pérez</h3>
+                        <p class="product-description">Consultor de fuentes </p>
+                        <div class="product-price">guionista de la obra </div>
+                    </div>
+                </div>
+                
+                <!-- Bronzer -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imagenes proyecto/Carlos.jpeg" height="300" width="300" alt="Carlos Villanueva">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Carlos Villanueva</h3>
+                        <p class="product-description">Mente creativa del equipo</p>
+                        <div class="product-price">Guionista del podcast</div>
+                    </div>
+                </div>
+                
+                <!-- Tint -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imagenes proyecto/Zaid.jpeg" height="300" width="300" alt="Zaid Zorroza">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Zaid Zorroza </h3>
+                        <p class="product-description">director de la obra y podcast</p>
+                        <div class="product-price">producción de la obra y podcast</div>
+                    </div>
+                </div>
+                
+                <!-- Concealer -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imagenes proyecto/Mateo.jpg" height="300" width="300" alt="Mateo Hernández">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Mateo Hernández</h3>
+                        <p class="product-description">Historiador</p>
+                        <div class="product-price">supervisor de vestuario</div>
+                    </div>
+                </div>
+                
+                <!-- Lipstick -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="imagenes proyecto/Chava.jpeg" height="300" width="300" alt="Diego Álvarez">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Diego Álvarez</h3>
+                        <p class="product-description">Modelo y actor</p>
+                        <div class="product-price">Actor principal</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Voces del Pasado</h4>
+                    <ul>
+                        <li><a href="about.html">Obra literaria Revolución</a></li>
+                        <li><a href="mission.html">podcast elecciones 2000</a></li>
+                        <li><a href="vision.html">Contexto de la Revolución</a></li>
+                        <li><a href="contact.html">Contexto de las elecciones</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LIM.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product category filtering
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Filter products based on category
+                const category = button.textContent.toLowerCase();
+                
+                productCards.forEach(card => {
+                    if (category === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const productName = card.querySelector('.product-name').textContent.toLowerCase();
+                        
+                        // Match products based on their names containing the category
+                        if (productName.includes(category.toLowerCase()) || 
+                            (category === 'eyeshadows' && productName.includes('eyeshadow')) ||
+                            (category === 'tint' && productName.includes('tint')) ||
+                            (category === 'bronzer' && productName.includes('bronzer')) ||
+                            (category === 'concealer' && productName.includes('concealer')) ||
+                            (category === 'lipstick' && productName.includes('lipstick'))) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
